@@ -1,0 +1,13 @@
+{
+  "name": "node-outdated",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intentionally outdated versions. Do not install them.",
+  "dependencies": {
+    "axios": "0.21.0",
+    "express": "4.16.0",
+    "jsonwebtoken": "8.5.1",
+    "lodash": "4.17.15",
+    "minimist": "1.2.0"
+  }
+}

@@ -1,0 +1,25 @@
+name: DepAudit
+description: Check Python and Node dependencies for known vulnerabilities
+inputs:
+  path:
+    description: Project directory or manifest file
+    default: "."
+  fail-on:
+    description: Lowest severity that fails the job (low, medium, high, critical or none)
+    default: low
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.x"
+    - shell: bash
+      env:
+        AUDIT_PATH: ${{ inputs.path }}
+        AUDIT_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        python -m pip install --quiet "$GITHUB_ACTION_PATH"
+        code=0
+        depaudit "$AUDIT_PATH" --fail-on "$AUDIT_FAIL_ON" --format markdown --output depaudit.md || code=$?
+        if [ -f depaudit.md ]; then cat depaudit.md >> "$GITHUB_STEP_SUMMARY"; fi
+        exit $code

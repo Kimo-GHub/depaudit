@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depaudit"
+description = "Check Python and Node dependencies for known vulnerabilities, using OSV.dev"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Karim Chams Ell Deen" }, { name = "Alexandru Duțulescu" }]
+requires-python = ">=3.9"
+dependencies = ["packaging>=22"]
+dynamic = ["version"]
+keywords = ["security", "vulnerability", "dependencies", "supply-chain", "osv", "cve"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
+
+[project.scripts]
+depaudit = "depaudit.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "depaudit.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "W"]
