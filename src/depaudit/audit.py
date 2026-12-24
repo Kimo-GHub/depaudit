@@ -79,7 +79,7 @@ def _exact(
 
     if resolve and ranges:
         with ThreadPoolExecutor(8) as pool:
-            resolved = dict(zip(ranges, pool.map(pick, ranges)))
+            resolved = dict(zip(ranges, pool.map(pick, ranges), strict=True))
 
     packages: Dict[Key, Package] = {}
     skipped: List[Skipped] = []
@@ -120,7 +120,7 @@ def _plan_upgrades(packages: List[Package], osv: OSV, registry: Registry) -> Non
         questions = [(p.ecosystem, p.name, targets[id(p)]) for p in active]
         with ThreadPoolExecutor(8) as pool:
             published = list(pool.map(lambda question: registry.at_least(*question), questions))
-        candidates = [(p, version) for p, version in zip(active, published) if version]
+        candidates = [(p, version) for p, version in zip(active, published, strict=True) if version]
         found = osv.lookup((p.ecosystem, p.name, version) for p, version in candidates)
         for p, version in candidates:
             current[id(p)] = version

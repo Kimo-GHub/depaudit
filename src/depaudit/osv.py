@@ -45,7 +45,7 @@ class OSV:
         ids = self._query([k for k in keys if k not in self._found])
         wanted = sorted({pair for pairs in ids.values() for pair in pairs} - set(self._records))
         with ThreadPoolExecutor(self.workers) as pool:
-            for pair, record in zip(wanted, pool.map(self._record, wanted)):
+            for pair, record in zip(wanted, pool.map(self._record, wanted), strict=True):
                 self._records[pair] = record
         for key, pairs in ids.items():
             self._found[key] = build(key, [self._records[pair] for pair in sorted(pairs)])
@@ -69,7 +69,7 @@ class OSV:
             results = answer.get("results") if isinstance(answer, dict) else None
             if not isinstance(results, list) or len(results) != len(batch):
                 raise DepAuditError("OSV returned an unexpected answer")
-            for (key, _), result in zip(batch, results):
+            for (key, _), result in zip(batch, results, strict=True):
                 result = result or {}
                 for vulnerability in result.get("vulns") or []:
                     ids[key].add((vulnerability["id"], vulnerability.get("modified", "")))

@@ -105,6 +105,8 @@ ruff check .
 The tests run offline. `tests/data/node_semver.json` holds answers from npm's own `semver` package,
 which the version matching has to agree with.
 
+`tools/compare.py` runs `pip-audit` or `npm audit` on a file and lists every difference with DepAudit.
+
 ## License
 
 [MIT](LICENSE)
