@@ -20,7 +20,7 @@ pyyaml 5.3  [PyPI]
 
 ## Install
 
-DepAudit needs Python 3.9 or newer.
+DepAudit needs Python 3.10 or newer.
 
 ```
 git clone https://github.com/Kimo-GHub/depaudit
@@ -51,7 +51,7 @@ depaudit -f json -o report.json  # also: markdown, sarif
 ### In GitHub Actions
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v6
 - uses: Kimo-GHub/depaudit@main
   with:
     path: .

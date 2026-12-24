@@ -106,6 +106,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("depaudit: interrupted", file=sys.stderr)
         return EXIT_ERROR
     if options.strict and result.skipped:
-        print("depaudit: error: %d dependencies were not checked" % len(result.skipped), file=sys.stderr)
+        print("depaudit: error: not every dependency was checked", file=sys.stderr)
         return EXIT_ERROR
     return EXIT_VULNERABLE if result.fails(options.fail_on) else EXIT_OK

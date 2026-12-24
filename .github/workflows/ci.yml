@@ -15,10 +15,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.9", "3.14"]
+        python: ["3.10", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e ".[dev]"
@@ -29,7 +29,7 @@ jobs:
   action:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Audit the demo project, which has known vulnerabilities
         id: audit
         uses: ./
@@ -38,3 +38,21 @@ jobs:
           path: examples/demo
       - name: The audit must have failed
         run: test "${{ steps.audit.outcome }}" = failure
+
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install as described in the README
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install .
+      - name: Find the problems, upgrade, and check again
+        run: |
+          source .venv/bin/activate
+          code=0; depaudit examples/demo || code=$?; test $code = 1
+          sed -i 's/PyYAML==.*/PyYAML>=6/; s/requests==.*/requests>=2/' examples/demo/requirements.txt
+          sed -i 's/"lodash": ".*"/"lodash": "^4.0.0"/' examples/demo/package.json
+          depaudit examples/demo
